@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Página não encontrada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-navy: #050b22;
+    --bg-navy-2: #0a1638;
+    --ink: #ffffff;
+    --ink-soft: rgba(255,255,255,0.72);
+    --ink-faint: rgba(255,255,255,0.5);
+    --accent: #dcb679;
+    --accent-soft: rgba(220,182,121,0.16);
+    --focus: #7fb4ff;
+  }
+
+  *{ box-sizing: border-box; }
+
+  html, body{
+    margin:0;
+    padding:0;
+    min-height:100%;
+  }
+
+  body{
+    font-family:'Poppins', system-ui, sans-serif;
+    color:var(--ink);
+    background-color:var(--bg-navy);
+    background-image:
+      linear-gradient(180deg, rgba(2,7,26,0.55) 0%, rgba(2,7,26,0.25) 35%, rgba(3,9,30,0.85) 100%),
+      url('assets/bg.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- Header ---------- */
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding: clamp(20px, 4vw, 44px) clamp(20px, 6vw, 80px) 0;
+    position:relative;
+    z-index:5;
+  }
+
+  .logo{
+    font-weight:800;
+    font-size: clamp(20px, 2.4vw, 28px);
+    letter-spacing: 0.04em;
+    color:var(--ink);
+    white-space:nowrap;
+  }
+
+  /* Desktop: nav sits inline, top-right, aligned with header padding.
+     Mobile breakpoint below turns it into a slide-out panel. */
+  nav{
+    position:fixed;
+    top: clamp(20px, 4vw, 44px);
+    right: clamp(20px, 6vw, 80px);
+    display:flex;
+    align-items:center;
+    gap: clamp(20px, 3.6vw, 48px);
+    z-index:15;
+  }
+
+  nav a{
+    font-weight:600;
+    font-size: clamp(14px, 1.4vw, 17px);
+    color: var(--ink);
+    position:relative;
+    padding: 4px 2px;
+    transition: color .2s ease;
+  }
+
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; right:100%;
+    bottom:-2px;
+    height:2px;
+    background: var(--accent);
+    transition: right .25s ease;
+    border-radius:2px;
+  }
+
+  nav a:hover{ color: var(--accent); }
+  nav a:hover::after{ right:0; }
+  nav a:focus-visible,
+  .logo:focus-visible,
+  .btn-home:focus-visible{
+    outline: 2px solid var(--focus);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  .nav-toggle{ display:none; }
+
+  /* ---------- Main / hero ---------- */
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: clamp(28px, 6vw, 60px) 20px clamp(60px, 8vw, 100px);
+    z-index:5;
+  }
+
+  .hero-404{
+    position:relative;
+    width:min(88vw, 900px);
+    aspect-ratio: 1327 / 364;
+    margin: 0 auto;
+  }
+
+  .hero-404 svg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    filter: drop-shadow(0 18px 40px rgba(0,0,0,0.35));
+  }
+
+  .monster-wrap{
+    position:absolute;
+    top:0;
+    bottom:0;
+    /* gap between the two "4" glyphs, taken from the source vector's 1327-wide viewBox */
+    left:22.09%;
+    right:22.14%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    pointer-events:none;
+  }
+
+  .monster-wrap video,
+  .monster-wrap img{
+    height:112%;
+    width:auto;
+    max-width:100%;
+    object-fit:contain;
+    filter: drop-shadow(0 10px 22px rgba(0,0,0,0.4));
+  }
+
+  .eyebrow{
+    margin: clamp(18px,3vw,28px) 0 10px;
+    font-size: clamp(12px, 1.2vw, 14px);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight:600;
+  }
+
+  h1.visually-hidden{
+    position:absolute;
+    width:1px; height:1px;
+    overflow:hidden;
+    clip:rect(0 0 0 0);
+    white-space:nowrap;
+  }
+
+  .subtitle{
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: clamp(15px, 1.6vw, 18px);
+    line-height:1.6;
+    color: var(--ink-soft);
+    font-weight:400;
+  }
+
+  .actions{
+    margin-top: clamp(28px, 4vw, 40px);
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    justify-content:center;
+  }
+
+  .btn-home{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding: 15px 34px;
+    background: var(--accent);
+    color: #1a1204;
+    font-weight:700;
+    font-size: 15px;
+    border-radius: 999px;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    box-shadow: 0 10px 30px rgba(220,182,121,0.25);
+  }
+
+  .btn-home:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 36px rgba(220,182,121,0.38);
+    background:#e7c88f;
+  }
+
+  .btn-home svg{ width:16px; height:16px; }
+
+  .btn-ghost{
+    display:inline-flex;
+    align-items:center;
+    padding: 15px 30px;
+    border: 1px solid rgba(255,255,255,0.28);
+    color: var(--ink);
+    font-weight:600;
+    font-size:15px;
+    border-radius:999px;
+    transition: border-color .2s ease, background .2s ease;
+  }
+
+  .btn-ghost:hover{
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.06);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .btn-home, .btn-ghost, nav a::after{ transition:none; }
+  }
+
+  /* ---------- Mobile nav ---------- */
+  @media (max-width: 640px){
+    header{ align-items:flex-start; }
+    nav{
+      inset:0 0 auto auto;
+      top:0; right:0;
+      height:100vh;
+      width: min(72vw, 300px);
+      background: linear-gradient(180deg, #0a1638 0%, #050b22 100%);
+      flex-direction:column;
+      justify-content:center;
+      gap:32px;
+      transform: translateX(100%);
+      transition: transform .3s ease;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.4);
+      z-index:50;
+    }
+    nav.open{ transform: translateX(0); }
+    nav a{ font-size:20px; }
+    nav::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background: rgba(2,6,20,0.55);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .3s ease;
+      z-index:-1;
+    }
+    nav.open::before{ opacity:1; pointer-events:auto; }
+    .nav-toggle{
+      display:flex;
+      flex-direction:column;
+      gap:5px;
+      width:34px; height:26px;
+      background:none;
+      border:none;
+      cursor:pointer;
+      z-index:60;
+      position:relative;
+    }
+    .nav-toggle span{
+      height:2px;
+      background:var(--ink);
+      border-radius:2px;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform: translateY(7px) rotate(45deg); }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform: translateY(-7px) rotate(-45deg); }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <!-- <a href="/" class="logo">LOGO</a> -->
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav id="siteNav">
+    <a href="/contato">Contato</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/">Início</a>
+  </nav>
+
+  <main>
+    <h1 class="visually-hidden">Erro 404 — página não encontrada</h1>
+
+    <div class="hero-404" role="img" aria-label="404 — o número zero é um pequeno monstro peludo azul, triste e chorando">
+      <svg viewBox="0 0 1327 364" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M-4.30346e-05 299.716V239.169L151.811 -2.19345e-05H204.013V83.8068H173.118L77.4147 235.263V238.104H293.146V299.716H-4.30346e-05ZM174.538 363.636V281.25L175.959 254.439V-2.19345e-05H248.047V363.636H174.538ZM1033.2 299.716V239.169L1185.01 -2.19345e-05H1237.22V83.8068H1206.32L1110.62 235.263V238.104H1326.35V299.716H1033.2ZM1207.74 363.636V281.25L1209.16 254.439V-2.19345e-05H1281.25V363.636H1207.74Z" fill="white"/>
+      </svg>
+
+      <div class="monster-wrap" aria-hidden="true">
+        <video autoplay muted loop playsinline poster="assets/monster-static.png">
+          <source src="assets/monster.webm" type="video/webm">
+        </video>
+      </div>
+    </div>
+
+    <p class="eyebrow">Erro 404</p>
+    <p class="subtitle">Essa página não foi encontrada — e olha só quem ficou triste com isso. Volte para um lugar seguro antes que ele chore de novo.</p>
+
+    <div class="actions">
+      <a href="/" class="btn-home">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 11L12 4l9 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Voltar para o início
+      </a>
+      <a href="/contato" class="btn-ghost">Falar com a gente</a>
+    </div>
+    
+  </main>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const nav = document.getElementById('siteNav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
